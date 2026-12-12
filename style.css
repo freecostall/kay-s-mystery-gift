@@ -1,0 +1,29 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #090514;
+    color: white;
+    font-family: Georgia, serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+h1 {
+    font-size: 3rem;
+    color: #d9a7ff;
+    margin-bottom: 20px;
+}
+
+p {
+    color: #c9b5df;
+    font-size: 1.2rem;
+}
