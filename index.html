@@ -3,17 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday!, Kayla</title>
+    <title>Mystery Gift</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
+<div class="starfield"></div>
     <main>
-        <h1>Happy Birthday, Kayla</h1>
-        <p>A little something made just for you.</p>
-    </main>
+<h1>
+    <span class="greeting">happy birthday</span>
+    <span class="name">Kayla</span>
+</h1>
+ <p class="subtitle">a little something made just for you</p>
+<button class="heart-button" type="button" aria-label="Open birthday surprise">
 
+    <span class="orbit orbit-purple">
+        <span class="heart heart-purple">♡</span>
+    </span>
+
+    <span class="orbit orbit-blue">
+        <span class="heart heart-blue">♡</span>
+    </span>
+
+</button>
+
+<p class="hint">tap the hearts</p>
+</main>
+<section class="reveal" hidden>
+    <figure class="polaroid">
+        <img src="assets/images!/mystery kay.png" alt="Kayla with her hands covering her face">
+        <figcaption>My Favourite Mystery</figcaption>
+    </figure>
+
+    <audio class="player" controls preload="metadata" src="assets/images!/audio/Mystery Girl.mp3"></audio>
+</section>
     <script src="script.js"></script>
 </body>
 </html>

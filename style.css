@@ -7,7 +7,18 @@
 
 body {
     min-height: 100vh;
-    background: #090514;
+   background:
+    radial-gradient(
+        circle at 20% 30%,
+        rgba(91, 45, 145, 0.18),
+        transparent 40%
+    ),
+    radial-gradient(
+        circle at 80% 70%,
+        rgba(40, 85, 160, 0.16),
+        transparent 40%
+    ),
+    #090514;
     color: white;
     font-family: Georgia, serif;
 
@@ -18,12 +29,206 @@ body {
 }
 
 h1 {
-    font-size: 3rem;
-    color: #d9a7ff;
-    margin-bottom: 20px;
+    position: relative;
+    isolation: isolate;
+    line-height: 1.1;
+    margin-bottom: 8px;
 }
 
-p {
-    color: #c9b5df;
-    font-size: 1.2rem;
+h1::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 420px;
+    height: 200px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse, rgba(150, 80, 230, 0.28), transparent 65%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.greeting {
+    display: block;
+    font-family: "Quicksand", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.38em;
+    padding-left: 0.38em;
+    color: #a9b4ee;
+    margin-bottom: -6px;
+    
+}
+.greeting::before,
+.greeting::after {
+    content: "✦";
+    color: #c9a7ff;
+    font-size: 0.75em;
+    vertical-align: 0.1em;
+}
+
+.greeting::before {
+    margin-right: 0.9em;
+}
+
+.greeting::after {
+    margin-left: 0.9em;
+}
+.name {
+    display: block;
+    font-family: "Dancing Script", cursive;
+    font-size: 6.5rem;
+    font-weight: 700;
+    color: #c9a7ff;
+    text-shadow: 0 0 18px rgba(155, 70, 220, 0.55);
+}
+
+.name {
+    display: inline-block;
+    font-family: "Dancing Script", cursive;
+    font-size: 6.5rem;
+    font-weight: 700;
+    background: linear-gradient(100deg, #e3c8ff 10%, #b98cff 45%, #8fbaff 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 16px rgba(160, 100, 240, 0.5));
+}
+
+.heart-button {
+    position: relative;
+    width: 260px;
+    height: 170px;
+    margin-top: 45px;
+
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+/* circular paths */
+
+.orbit {
+    position: absolute;
+    top: 10px;
+
+    width: 150px;
+    height: 150px;
+
+    border: 1px solid currentColor;
+    border-radius: 50%;
+}
+
+.orbit-purple {
+    left: 20px;
+    color: rgba(140, 40, 234, 0.6);
+}
+
+.orbit-blue {
+    right: 20px;
+    color: rgba(87, 156, 255, 0.6);
+}
+
+/* transparent hearts */
+
+.heart {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+
+    font-size: 2.5rem;
+    line-height: 1;
+    color: currentColor;
+
+    text-shadow: 0 0 12px currentColor;
+
+    animation: orbit-heart 8s linear infinite;
+}
+
+.heart-purple {
+    color: #bd75ff;
+}
+
+.heart-blue {
+    color: #579cff;
+    animation-delay: -4s;
+}
+
+/* Heart movement */
+
+@keyframes orbit-heart {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg) translateY(-75px) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg) translateY(-75px) rotate(-360deg);
+    }
+}
+.starfield {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.star {
+    animation: twinkle 4s ease-in-out infinite;
+    position: absolute;
+    top: 20%;
+    left: 30%;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #8fb8ff;
+    box-shadow: 0 0 6px 1px #8fb8ff;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.15;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+.subtitle {
+    font-family: "Quicksand", sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.14em;
+    color: #9fa9e6;
+}
+
+.subtitle::after {
+    content: "♡";
+    color: #bd75ff;
+    margin-left: 0.6em;
+}
+
+.hint {
+    width: fit-content;
+    margin: 30px auto 0;
+    padding: 7px 20px;
+    border: 1px solid rgba(160, 150, 255, 0.35);
+    border-radius: 999px;
+    font-family: "Quicksand", sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+    color: #a9b0ee;
+    animation: hint-pulse 3s ease-in-out infinite;
+}
+
+@keyframes hint-pulse {
+    0%, 100% {
+        opacity: 0.45;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+.polaroid img {
+    width: 260px;
 }
