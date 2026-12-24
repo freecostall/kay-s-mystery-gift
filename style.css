@@ -464,6 +464,12 @@ h1::before {
     font-size: 0.95rem;
     line-height: 30px;
     background: linear-gradient(transparent 29px, rgba(110, 90, 180, 0.2) 29px) 0 0 / 100% 30px;
+        max-height: calc(100vh - 280px);
+    overflow-y: auto;
+    padding-right: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(110, 90, 180, 0.4) transparent;
+    background-attachment: local;
 }
 
 .letter-text p {
