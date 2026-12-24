@@ -36,3 +36,44 @@ heartButton.addEventListener("click", function () {
     entrance.hidden = true;
     reveal.hidden = false;
 });
+
+const envelope = document.querySelector("#envelope");
+const letterPaper = document.querySelector("#letter-paper");
+
+function openLetter() {
+    envelope.classList.add("is-open");
+    letterPaper.classList.add("is-open");
+}
+
+envelope.addEventListener("click", openLetter);
+
+envelope.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openLetter();
+    }
+});
+
+const letterClose = document.querySelector("#letter-close");
+const backButton = document.querySelector("#back-button");
+
+function closeLetter() {
+    envelope.classList.remove("is-open");
+    letterPaper.classList.remove("is-open");
+}
+
+letterClose.addEventListener("click", closeLetter);
+
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+        closeLetter();
+    }
+});
+
+backButton.addEventListener("click", function () {
+    closeLetter();
+    document.querySelector("audio").pause();
+    reveal.hidden = true;
+    entrance.hidden = false;
+    window.scrollTo(0, 0);
+});
