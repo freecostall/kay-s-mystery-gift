@@ -39,9 +39,17 @@
     </figure>
 
     <div class="player">
-    <p class="song-title">Mystery Girl</p>
-    <audio controls preload="metadata" src="assets/images!/audio/Mystery Girl.mp3"></audio>
-    <p class="player-note">press play, and click on the letter for something i wrote just for you ♡</p>
+    <audio id="song" preload="metadata" src="assets/images!/audio/Mystery Girl.mp3"></audio>
+    <div class="player-row">
+        <button type="button" class="play-button" id="play-button" aria-label="Play">▶&#xFE0E;</button>
+        <div class="player-info">
+            <p class="song-title">Mystery Girl</p>
+            <input type="range" class="progress" id="progress" min="0" max="100" value="0" aria-label="Song position">
+            <div class="times"><span id="time-now">0:00</span><span id="time-total">0:00</span></div>
+        </div>
+    </div>
+    <p class="player-note">press play, then tap the envelope ♡</p>
+</div>
 
     </div>
         <div class="envelope-area">

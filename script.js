@@ -77,3 +77,51 @@ backButton.addEventListener("click", function () {
     entrance.hidden = false;
     window.scrollTo(0, 0);
 });
+
+const song = document.querySelector("#song");
+const playButton = document.querySelector("#play-button");
+const progress = document.querySelector("#progress");
+const timeNow = document.querySelector("#time-now");
+const timeTotal = document.querySelector("#time-total");
+
+function formatTime(seconds) {
+    const minutes = Math.floor(seconds / 60);
+    const rest = String(Math.floor(seconds % 60)).padStart(2, "0");
+    return minutes + ":" + rest;
+}
+
+function showLength() {
+    timeTotal.textContent = formatTime(song.duration);
+}
+
+song.addEventListener("loadedmetadata", showLength);
+if (song.readyState >= 1) showLength();
+
+playButton.addEventListener("click", function () {
+    if (song.paused) {
+        song.play();
+    } else {
+        song.pause();
+    }
+});
+
+song.addEventListener("play", function () {
+    playButton.textContent = "❚❚";
+    playButton.setAttribute("aria-label", "Pause");
+});
+
+song.addEventListener("pause", function () {
+    playButton.textContent = "▶\uFE0E";
+    playButton.setAttribute("aria-label", "Play");
+});
+
+song.addEventListener("timeupdate", function () {
+    timeNow.textContent = formatTime(song.currentTime);
+    progress.value = (song.currentTime / song.duration) * 100 || 0;
+});
+
+progress.addEventListener("input", function () {
+    if (song.duration) {
+        song.currentTime = (progress.value / 100) * song.duration;
+    }
+});

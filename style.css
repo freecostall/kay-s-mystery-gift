@@ -523,3 +523,34 @@ h1::before {
 .back-button:hover {
     color: #c9a7ff;
 }
+
+@media (max-width: 600px) {
+    .reveal { padding: 24px; gap: 22px; }
+    .polaroid { width: 180px; padding-bottom: 46px; }
+    .polaroid img { height: 200px; }
+    .polaroid figcaption { font-size: 1.1rem; white-space: nowrap; }
+    .player { width: 100%; max-width: 320px; padding: 14px 18px; }
+    .player audio { width: 100%; }
+    .envelope { zoom: 0.7; }
+    .envelope-area .hint { margin-top: 14px; }
+    .back-button { margin-top: 16px; }
+}
+
+.player { width: 320px; max-width: 100%; }
+.player-row { display: flex; align-items: center; gap: 14px; text-align: left; }
+.play-button {
+    flex-shrink: 0; width: 52px; height: 52px; border: none; border-radius: 50%;
+    background: linear-gradient(135deg, #b98cff, #7fb2ff);
+    color: #1a1236; font-size: 1.1rem; cursor: pointer;
+}
+.player-info { flex: 1; min-width: 0; }
+.player-info .song-title { margin-bottom: 6px; }
+.progress { width: 100%; accent-color: #b98cff; cursor: pointer; }
+.times {
+    display: flex; justify-content: space-between;
+    font-family: "Quicksand", sans-serif; font-size: 0.72rem; color: #a9b0ee;
+}
+.player-note {
+    margin-top: 12px;
+    font-family: "Quicksand", sans-serif; font-size: 0.8rem; color: #c9c0f5;
+}
