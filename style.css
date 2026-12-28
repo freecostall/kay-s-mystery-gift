@@ -276,3 +276,51 @@ main.fade-out { opacity: 0; pointer-events: none; }
     color: #d9ccff;
     text-shadow: 0 0 14px rgba(160, 120, 255, 0.8);
 }
+
+.page .player {
+    background: none;
+    border: none;
+    border-top: 1px solid rgba(201, 184, 255, 0.25);
+    border-bottom: 1px solid rgba(201, 184, 255, 0.25);
+    border-radius: 0;
+    padding: 22px 4px;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+}
+
+.play-button {
+    width: 48px;
+    height: 48px;
+    background: none;
+    border: 1px solid #c9b8ff;
+    box-shadow: none;
+    font-size: 0.9rem;
+}
+
+.track { flex: 1; min-width: 0; text-align: left; }
+
+.song-title {
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+}
+
+#progress {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 2px;
+    background: rgba(201, 184, 255, 0.35);
+}
+
+#progress::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #d9ccff;
+}
+
+.times { margin-top: 8px; font-size: 0.75rem; }
