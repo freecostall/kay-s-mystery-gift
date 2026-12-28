@@ -4,41 +4,62 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mystery Gift</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital@1&family=Great+Vibes&family=Dancing+Script:wght@700&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="starfield"></div>
-    <main>
-<h1>
-    <span class="greeting">happy birthday</span>
-    <span class="name">Kayla</span>
-</h1>
- <p class="subtitle">a little something made just for you</p>
-<button class="heart-button" type="button" aria-label="Open birthday surprise">
 
-    <span class="orbit orbit-purple">
-        <span class="heart heart-purple">♡</span>
-    </span>
+<main>
+    <h1>
+        <span class="greeting">happy birthday</span>
+        <span class="name">Kayla</span>
+    </h1>
+    <p class="subtitle">a little something made just for you</p>
 
-    <span class="orbit orbit-blue">
-        <span class="heart heart-blue">♡</span>
-    </span>
+    <button class="heart-button" type="button" aria-label="Open birthday surprise">
+        <span class="orbit orbit-purple">
+            <span class="heart heart-purple">♡</span>
+        </span>
+        <span class="orbit orbit-blue">
+            <span class="heart heart-blue">♡</span>
+        </span>
+    </button>
 
-</button>
-
-<p class="hint">tap the hearts</p>
+    <p class="hint">tap the hearts</p>
 </main>
-<section class="reveal" hidden>
-    <figure class="polaroid">
-        <img src="assets/images!/mystery kay.png" alt="Kayla with her hands covering her face">
-        <figcaption>My Favourite Mystery</figcaption>
-    </figure>
 
-    <div class="player">
+<section class="reveal" hidden>
+
+    <!-- page 1: photo -->
+    <div class="page">
+        <figure class="polaroid">
+            <img src="assets/images!/mystery kay.png" alt="Kayla with her hands covering her face">
+            <figcaption>My Favourite Mystery ♡</figcaption>
+        </figure>
+        <h2 class="page-title">Mystery Girl ♡</h2>
+        <div class="divider">✦</div>
+        <p class="note">Why Blue, Why You</p>
+        <p class="note">A mystery I wouldn't mind getting lost in ♡.</p>
+        <button type="button" class="next-button">Continue →</button>
+    </div>
+
+    <!-- page 2: blue rose -->
+    <div class="page" hidden>
+        <img class="rose-photo" src="assets/images!/kay_rose.png" alt="A blue rose">
+        <h2 class="page-title">The Blue Rose 💙</h2>
+        <p class="note">Blue roses are often seen as symbols of mystery and the unknown. Something unusual, not a naturally occurring type of rose yet still manages to capture people's curiosity.</p>
+        <p class="note">Somewhere along the way I met you and suddenly, a flower started reminding me of someone.</p>
+        <p class="note">You're still a mystery to me in some ways, but one I'm happy to keep figuring out. There's always something new to learn about you, something that makes me appreciate getting to know you a little more.</p>
+        <button type="button" class="next-button">Next →</button>
+    </div>
+
+    <!-- page 3: song -->
+    <div class="page" hidden>
+        <h2 class="song-heading">A Song For You ♡</h2>
+       <div class="player">
     <audio id="song" preload="metadata" src="assets/images!/audio/Mystery Girl.mp3"></audio>
     <div class="player-row">
         <button type="button" class="play-button" id="play-button" aria-label="Play">▶&#xFE0E;</button>
@@ -50,9 +71,13 @@
     </div>
     <p class="player-note">press play, then tap the envelope ♡</p>
 </div>
-
+        <p class="player-note">press play, then tap Next ♡</p>
+        <span class="moon"></span>
+        <button type="button" class="next-button">Next →</button>
     </div>
-        <div class="envelope-area">
+
+    <!-- page 4: envelope -->
+    <div class="envelope-area page" hidden>
         <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open your letter">
             <span class="envelope-back"></span>
             <span class="envelope-front"></span>
@@ -60,11 +85,11 @@
             <span class="envelope-seal">♡</span>
         </div>
         <p class="hint">tap the envelope</p>
-                <button type="button" class="back-button" id="back-button">← back to the start</button>
+        <button type="button" class="back-button" id="back-button">← back to the start</button>
     </div>
 
     <div class="letter-paper" id="letter-paper">
-                <button type="button" class="letter-close" id="letter-close" aria-label="Close the letter">×</button>
+        <button type="button" class="letter-close" id="letter-close" aria-label="Close the letter">×</button>
         <figure class="letter-photo">
             <span class="tape tape-left"></span>
             <span class="tape tape-right"></span>
@@ -77,17 +102,16 @@
             <p>Happy Birthday, Kay.</p>
             <p>I wanted to make something special for you, and I hope this hits the mark. As you know, I can't draw to save my life, much less make anything worthwhile with my hands. So I figured I'd do what I know I can and make something the nerdy way.</p>
             <p>I've never made a website before, much less knew any of the coding languages needed to make what I had in mind. But luckily, there were plenty of free beginner tutorials to teach me. As mind numbingly boring as they were it was definitely worth spending those hours learning just to make this for you. I hope you liked it.</p>
-            <p>I'm really glad I got to meet you and get to know you. It's crazy how much I've come to care about you in such a short time. I love our conversations, and even something as simple as hearing about your day makes mines better. You're funny, you're fun to be around, and your smile and laughter are honestly some of the cutest things. They have a way of making me smile without fail.</p>
-            <p>I also had a really good time with you at the movies, and I still find myself thinking back to it. mostly about somehow losing in air hockey to <strong>YOU</strong> but also getting to laugh with you, hold your hand,  and just enjoy your company made that day special. And if I'm being selfish, I'd happily steal a lot more of your time for myself in the future.</p>
+            <p>I'm really glad I got to meet you and get to know you. It's crazy how much I've come to care about you in such a short time. I love our conversations, and even something as simple as hearing about your day makes mine better. You're funny, you're fun to be around, and your smile and laughter are honestly some of the cutest things. They have a way of making me smile without fail.</p>
+            <p>I also had a really good time with you at the movies, and I still find myself thinking back to it, mostly about somehow losing in air hockey to <strong>YOU</strong> but also getting to laugh with you, hold your hand, and just enjoy your company made that day special. And if I'm being selfish, I'd happily steal a lot more of your time for myself in the future.</p>
             <p>I like you for who you are. I like getting to know you, learning little things about you, and finding out more about the person behind the pretty face. And I'm genuinely looking forward to getting to know you even more.</p>
-            <p>For your birthday, I hope you enjoy the gifts I picked out for you and that today is as special as you are. I hope this little project gives you a glimpse of just how special you are to me.</p>
-            <p>Happy birthday, mystery girl💙</p>
-
+            <p>For your birthday, I hope you enjoy the gifts I picked out for you and that today is as special as you are. This is my way of making sure you know just how special you are to me.</p>
+            <p>Happy birthday, mystery girl 💙</p>
             <p class="sign">Love, T.D.C</p>
         </div>
     </div>
 
 </section>
-    <script src="script.js"></script>
+<script src="script.js"></script>
 </body>
 </html>

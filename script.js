@@ -125,3 +125,23 @@ progress.addEventListener("input", function () {
         song.currentTime = (progress.value / 100) * song.duration;
     }
 });
+
+const pages = document.querySelectorAll(".page");
+const nextButtons = document.querySelectorAll(".next-button");
+
+function showPage(number) {
+    pages.forEach(function (page, index) {
+        page.hidden = index !== number;
+    });
+    window.scrollTo(0, 0);
+}
+
+nextButtons.forEach(function (button, index) {
+    button.addEventListener("click", function () {
+        showPage(index + 1);
+    });
+});
+
+backButton.addEventListener("click", function () {
+    showPage(0);
+});
